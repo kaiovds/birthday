@@ -4,6 +4,7 @@ import { HeroSection } from './components/HeroSection';
 import { DetailsSection } from './components/DetailsSection';
 import { PresenceSection } from './components/PresenceSection';
 import { GiftsSection } from './components/GiftsSection';
+import { UploadsSection } from './components/UploadsSection';
 
 export default function BirthdayInvite() {
   return (
@@ -12,6 +13,7 @@ export default function BirthdayInvite() {
       <HeroSection />
       <DetailsSection />
       <PresenceSection />
+      <UploadsSection />
       <GiftsSection />
     </main>
   );

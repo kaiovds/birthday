@@ -2,28 +2,34 @@ import React from 'react';
 
 export function Navbar() {
   return (
-    <nav className="fixed top-0 left-0 w-full h-16 bg-white/10 backdrop-blur-md border-b border-white/20 shadow-sm z-50 flex items-center justify-center gap-5 md:gap-12 px-4">
+    <nav className="fixed top-0 left-0 z-50 flex h-16 w-full flex-wrap content-center items-center justify-around gap-x-2 gap-y-1 border-b border-white/20 bg-white/10 px-2 text-sm shadow-sm backdrop-blur-md sm:gap-x-5 sm:px-4 sm:text-base md:gap-x-12">
       <a
         href="#inicio"
-        className="font-semibold tracking-wide hover:text-cyan-200 transition-colors"
+        className="whitespace-nowrap font-semibold tracking-wide transition-colors hover:text-cyan-200"
       >
         Início
       </a>
       <a
         href="#detalhes"
-        className="font-semibold tracking-wide hover:text-cyan-200 transition-colors"
+        className="whitespace-nowrap font-semibold tracking-wide transition-colors hover:text-cyan-200"
       >
         Onde e Quando
       </a>
       <a
         href="#presenca"
-        className="font-semibold tracking-wide hover:text-cyan-200 transition-colors"
+        className="whitespace-nowrap font-semibold tracking-wide transition-colors hover:text-cyan-200"
       >
         Presença
       </a>
       <a
+        href="#uploads"
+        className="whitespace-nowrap font-semibold tracking-wide transition-colors hover:text-cyan-200"
+      >
+        Uploads
+      </a>
+      <a
         href="#mimos"
-        className="font-semibold tracking-wide hover:text-cyan-200 transition-colors"
+        className="whitespace-nowrap font-semibold tracking-wide transition-colors hover:text-cyan-200"
       >
         Mimos
       </a>

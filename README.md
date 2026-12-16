@@ -20,6 +20,12 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## Supabase Storage (Uploads)
+
+Configure `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` in your environment. Run `supabase/schema.sql` in the Supabase SQL Editor to create the public `uploads` bucket and its read/upload policies.
+
+The bucket accepts photos and videos up to 50 MB. Files in this public bucket can be viewed by anyone, and visitors can upload without signing in.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:
