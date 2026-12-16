@@ -46,10 +46,16 @@ set
 
 drop policy if exists "Mídias públicas podem ser visualizadas" on storage.objects;
 create policy "Mídias públicas podem ser visualizadas" on storage.objects
-for select to public
-using (bucket_id = 'uploads');
+for select to anon
+using (
+    bucket_id = 'uploads'
+    and (storage.foldername(name))[1] = 'gallery'
+);
 
 drop policy if exists "Visitantes podem enviar mídias" on storage.objects;
 create policy "Visitantes podem enviar mídias" on storage.objects
-for insert to anon, authenticated
-with check (bucket_id = 'uploads');
+for insert to anon
+with check (
+    bucket_id = 'uploads'
+    and (storage.foldername(name))[1] = 'gallery'
+);

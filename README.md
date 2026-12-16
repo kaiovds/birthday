@@ -22,7 +22,7 @@ This project uses [`next/font`](https://nextjs.org/docs/app/building-your-applic
 
 ## Supabase Storage (Uploads)
 
-Configure `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` in your environment. Run `supabase/schema.sql` in the Supabase SQL Editor to create the public `uploads` bucket and its read/upload policies.
+Configure `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` in your environment. Run `supabase/schema.sql` in the Supabase SQL Editor to create the public `uploads` bucket and its read/upload policies. The app lists and accepts uploads only inside the `gallery/` folder.
 
 The bucket accepts photos and videos up to 50 MB. Files in this public bucket can be viewed by anyone, and visitors can upload without signing in.
 

@@ -16,6 +16,7 @@ import {
 import { supabase } from "../../lib/supabase";
 
 const BUCKET_NAME = "uploads";
+const GALLERY_FOLDER = "gallery";
 const MAX_FILE_SIZE = 50 * 1024 * 1024;
 const PAGE_SIZE = 100;
 
@@ -110,7 +111,7 @@ export function UploadsSection() {
       const files: UploadMedia[] = [];
 
       for (let offset = 0; ; offset += PAGE_SIZE) {
-        const { data, error: listError } = await storage.list("", {
+        const { data, error: listError } = await storage.list(GALLERY_FOLDER, {
           limit: PAGE_SIZE,
           offset,
           sortBy: { column: "created_at", order: "desc" },
@@ -128,7 +129,8 @@ export function UploadsSection() {
           if (kind) {
             files.push({
               name: file.name,
-              url: storage.getPublicUrl(file.name).data.publicUrl,
+              url: storage.getPublicUrl(`${GALLERY_FOLDER}/${file.name}`).data
+                .publicUrl,
               kind,
             });
           }
@@ -217,7 +219,7 @@ export function UploadsSection() {
       for (const file of files) {
         const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "-");
         const { error: uploadError } = await storage.upload(
-          `${crypto.randomUUID()}-${safeName}`,
+          `${GALLERY_FOLDER}/${crypto.randomUUID()}-${safeName}`,
           file,
           {
             contentType: getUploadMimeType(file) ?? undefined,
